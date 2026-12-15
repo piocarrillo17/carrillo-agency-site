@@ -6,12 +6,21 @@ import { hreflang, pageMetadata } from "@/lib/seo"
 import { siteConfig } from "@/lib/siteConfig"
 
 export const metadata = pageMetadata({
-  title: "Protección hipotecaria en San Antonio, Texas | The Carrillo Agency",
-  description: "Orientación sobre protección hipotecaria y seguro de vida para propietarios de vivienda en San Antonio, Texas. Hable con Pio Carrillo. Las primas y la cobertura están sujetas a la aprobación de la aseguradora.",
+  title: "Seguro de vida | The Carrillo Agency",
+  description: "Seguro de vida para proteger a su familia y construir para el futuro. Vida a término, vida entera, protección hipotecaria, gastos finales, vida universal indexada y anualidades. Las primas y la cobertura están sujetas a la aprobación de la aseguradora.",
   path: "/es",
   locale: "es",
   languages: hreflang.home,
 })
+
+const uses = [
+  { title: "Protección hipotecaria", text: "Un seguro de vida que puede ayudar a su familia a continuar con la hipoteca después de un fallecimiento cubierto. En general, los beneficiarios deciden cómo usar el dinero.", href: "/es/coverage/mortgage-protection", link: "Leer la guía" },
+  { title: "Gastos finales", text: "Una póliza de vida más pequeña que puede ayudar a sus seres queridos a cubrir el funeral y otras cuentas finales. Pregunte desde cuándo se paga el beneficio completo.", href: "/coverage/final-expense", link: "Leer la guía (en inglés)" },
+  { title: "Vida universal indexada (IUL)", text: "Cobertura permanente con un componente de valor en efectivo. Algunos créditos de interés siguen una fórmula ligada a un índice. El crecimiento ilustrado es ilustrativo, no una garantía. Los beneficios en vida pueden incluir el acceso a una parte del beneficio por fallecimiento por una enfermedad crítica, crónica o terminal que califique, según la póliza.", href: "/learn#iul", link: "Leer la guía (en inglés)" },
+  { title: "Anualidades / ingresos para el retiro", text: "Un contrato de seguro que puede apoyar un ingreso de retiro. Las garantías dependen de la aseguradora y del contrato. Los valores ilustrados son ilustrativos, no una garantía.", href: "/retirement", link: "Leer la guía (en inglés)" },
+  { title: "Seguro de vida a término", text: "Cobertura por un número determinado de años, a menudo para proteger el ingreso y a las personas que dependen de usted. En general, el seguro a término no tiene valor en efectivo.", href: "/coverage/life-insurance", link: "Leer la guía (en inglés)" },
+  { title: "Vida entera / beneficios en vida", text: "Protección permanente con valores en efectivo contractuales cuando se pagan las primas requeridas. Los dividendos, cuando existen, no están garantizados. Los beneficios en vida pueden incluir el acceso a una parte del beneficio por fallecimiento por una enfermedad crítica, crónica o terminal que califique, según la póliza.", href: "/learn#permanent-life", link: "Leer la guía (en inglés)" },
+]
 
 export default function SpanishHome() {
   return (
@@ -19,8 +28,9 @@ export default function SpanishHome() {
       <section className="agency-hero">
         <div className="agency-wrap agency-split">
           <div>
-            <h1>Protección hipotecaria para propietarios de vivienda en <em>San Antonio, Texas.</em></h1>
-            <p className="agency-lead">Su familia. Su hogar. Su próximo capítulo. Reciba orientación clara sobre una cobertura que puede ayudar a las personas que usted quiere a continuar con la hipoteca.</p>
+            <p className="agency-eyebrow">FE, FAMILIA Y EL FUTURO</p>
+            <h1>Seguro de vida para las personas que usted quiere <em>y el futuro que está construyendo.</em></h1>
+            <p className="agency-lead">El seguro de vida es una herramienta flexible. Puede ayudar a proteger a su familia y puede formar parte de cómo se prepara para lo que viene. Le explicamos qué hace una póliza, cuánto cuesta y qué opciones encajan con sus planes.</p>
             <div className="agency-actions">
               <Link className="agency-button" href="/es/quote">Solicitar una cotización <ArrowUpRight size={18} /></Link>
               <a className="agency-text-link" href="tel:2108705200">Llamar al (210) 870-5200</a>
@@ -50,34 +60,24 @@ export default function SpanishHome() {
           <GoogleProfileLink label="Perfil de Google" />
         </div>
       </section>
-      <section className="agency-section agency-wrap">
+      <section className="agency-section agency-wrap" aria-labelledby="uses-heading">
         <div className="agency-section-heading">
           <div>
-            <p className="agency-eyebrow">EMPIECE POR LO QUE IMPORTA</p>
-            <h2>Un poco de claridad para San Antonio, Texas.<br />Un siguiente paso con más confianza.</h2>
+            <p className="agency-eyebrow">UNA PÓLIZA, VARIOS PROPÓSITOS</p>
+            <h2 id="uses-heading">Lo que el seguro de vida puede hacer por usted.</h2>
           </div>
-          <p>No necesita conocer cada término de seguros. Empezamos por sus metas, revisamos las posibilidades y respondemos las preguntas que importan.</p>
+          <p>Empiece por el trabajo que quiere que haga la cobertura. La protección hipotecaria es uno de esos trabajos. La disponibilidad, los beneficios y el costo dependen de la póliza y de la aprobación de la aseguradora.</p>
         </div>
         <div className="agency-cards">
-          <Link className="agency-card" href="/es/coverage/mortgage-protection">
-            <p className="agency-eyebrow">Protección hipotecaria</p>
-            <h3>Proteja su hogar</h3>
-            <p>Entienda cómo un seguro de vida puede ayudar a su familia a continuar con la hipoteca.</p>
-            <span className="agency-card-link">Leer la guía <ArrowUpRight size={18} /></span>
-          </Link>
-          <Link className="agency-card" href="/es/quote">
-            <p className="agency-eyebrow">Conversación</p>
-            <h3>Hable con Pio</h3>
-            <p>Cuéntenos sobre su familia, su hipoteca y su presupuesto. La cobertura está sujeta a la aprobación de la aseguradora.</p>
-            <span className="agency-card-link">Solicitar una cotización <ArrowUpRight size={18} /></span>
-          </Link>
-          <Link className="agency-card" href="/learn">
-            <p className="agency-eyebrow">En inglés</p>
-            <h3>Centro de aprendizaje</h3>
-            <p>Diez guías sobre seguro de vida, gastos finales, beneficios en vida y jubilación. Esas páginas están en inglés.</p>
-            <span className="agency-card-link">Ver las guías <ArrowUpRight size={18} /></span>
-          </Link>
+          {uses.map((item) => (
+            <Link className="agency-card" href={item.href} key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span className="agency-card-link">{item.link} <ArrowUpRight size={18} /></span>
+            </Link>
+          ))}
         </div>
+        <p className="agency-small" style={{ marginTop: "28px" }}>El crecimiento o el ingreso ilustrado es ilustrativo, no una garantía. Las primas y la cobertura están sujetas a la aprobación de la aseguradora.</p>
       </section>
       <ReviewList items={siteConfig.reviews} title="Lo que han compartido los clientes" />
       <section className="agency-about">
@@ -91,7 +91,7 @@ export default function SpanishHome() {
           </div>
           <div className="agency-steps">
             {[
-              ["01", "Cuénteme lo que importa", "Su familia, su hipoteca, su presupuesto y sus planes."],
+              ["01", "Cuénteme lo que importa", "Su familia, sus metas, su presupuesto y sus planes."],
               ["02", "Entienda sus opciones", "Compare cobertura, primas, beneficios y limitaciones."],
               ["03", "Elija con claridad", "Solicite la póliza cuando esté listo. La cobertura está sujeta a la aprobación de la aseguradora."],
             ].map(([n, t, d]) => (

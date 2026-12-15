@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Disclosures and Website Terms | The Carrillo Agency",
-  description: "Insurance disclosures, availability, and website terms for The Carrillo Agency in San Antonio, Texas. Coverage is subject to carrier approval.",
+  description: "Insurance disclosures, availability, and website terms for The Carrillo Agency. Coverage is subject to carrier approval and varies by state.",
   path: "/legal",
 });
 export default function Legal(){return <main id="main-content" className="agency-section agency-wrap" style={{maxWidth:900,lineHeight:1.85}}>

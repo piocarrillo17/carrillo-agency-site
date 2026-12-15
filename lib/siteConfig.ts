@@ -16,8 +16,14 @@ export const siteConfig = {
   email: "piocarrillosfg@gmail.com",
   npn: "20849355",
   owner: "Pio Carrillo",
+  /** Home office only. Not a claim about where coverage is offered. */
   city: "San Antonio",
   region: "Texas",
+  /**
+   * States where Pio holds an active license. Leave this empty to hide a state list.
+   * Do not add a state until Pio confirms it. An empty list does not mean every state.
+   */
+  licensedStates: [] as string[],
   /** Google Business Profile URL. Empty hides the reviews link. */
   googleBusinessProfileUrl: "",
   /** Scheduling link for a 15-minute call. Empty hides the booking button. */

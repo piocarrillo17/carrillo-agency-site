@@ -23,8 +23,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const defaultTitle = "The Carrillo Agency | Mortgage Protection in San Antonio, Texas";
-const defaultDescription = "Independent life insurance brokerage in San Antonio, Texas. Mortgage protection, final expense, and life insurance guidance from Pio Carrillo. Pricing and coverage are subject to approval by the carrier.";
+const defaultTitle = "The Carrillo Agency | Life Insurance";
+const defaultDescription = "Life insurance for protecting your family and building for the future. Term, whole life, mortgage protection, final expense, indexed universal life, and annuities. Pricing and coverage are subject to approval by the carrier.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
     url: siteConfig.url,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "The Carrillo Agency — mortgage protection in San Antonio, Texas" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "The Carrillo Agency — life insurance for your family and your future" }],
   },
   twitter: {
     card: "summary_large_image",

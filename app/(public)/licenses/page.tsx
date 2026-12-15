@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Verify Licensing | The Carrillo Agency",
-  description: "How to confirm Pio Carrillo’s Texas insurance license. National producer number 20849355 identifies the producer and does not establish a license in every state.",
+  description: "How to confirm Pio Carrillo’s insurance license. National producer number 20849355 identifies the producer and does not establish a license in every state.",
   path: "/licenses",
 });
 export default function Licenses() {

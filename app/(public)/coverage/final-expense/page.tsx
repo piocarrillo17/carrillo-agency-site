@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
-  title: "Final Expense Life Insurance in San Antonio, Texas | The Carrillo Agency",
-  description: "Final expense life insurance for families in San Antonio, Texas. Benefits depend on policy provisions, eligibility, underwriting, and state availability.",
+  title: "Final Expense Life Insurance | The Carrillo Agency",
+  description: "Final expense life insurance that can help beneficiaries with funeral costs and other final bills. Benefits depend on policy provisions, eligibility, underwriting, and state availability.",
   path: "/coverage/final-expense",
 });
 export default function FinalExpense() {
   return <main id="main-content" className="agency-learn agency-section agency-wrap" style={{lineHeight:1.8}}>
-    <h1>Final expense coverage in San Antonio, Texas<br/>for the people you leave behind.</h1>
+    <h1>A little support<br/>for the people you leave behind.</h1>
     <p className="agency-lead">Final expense life insurance can help beneficiaries manage funeral costs and other final bills after a covered claim.</p>
     <h2>Choose a benefit around your wishes</h2>
     <p>Final expense coverage commonly uses a smaller whole life policy. Available amounts, issue ages, and premiums depend on the insurer and your circumstances. Obtain local cost estimates and consider existing savings and coverage when choosing an amount.</p>

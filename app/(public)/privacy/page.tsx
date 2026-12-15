@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Privacy Notice | The Carrillo Agency",
-  description: "How The Carrillo Agency website collects and uses inquiry information, and how to contact Pio Carrillo in San Antonio, Texas.",
+  description: "How The Carrillo Agency website collects and uses inquiry information, and how to contact Pio Carrillo.",
   path: "/privacy",
 });
 export default function Privacy(){return <main id="main-content" className="agency-section agency-wrap" style={{maxWidth:900,lineHeight:1.85}}>

@@ -23,7 +23,7 @@ export function pageMetadata({
     url: "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "The Carrillo Agency — mortgage protection in San Antonio, Texas",
+    alt: "The Carrillo Agency — life insurance for your family and your future",
   }
   return {
     title: { absolute: title },

@@ -6,8 +6,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import "./join.css";
 
 export const metadata = pageMetadata({
-  title: "Work With the Carrillo Agency | San Antonio, Texas",
-  description: "Explore an independent insurance opportunity with the Carrillo Agency and Symmetry Financial Group in San Antonio, Texas. Apply to talk with Pio Carrillo. Earnings are not guaranteed.",
+  title: "Work With the Carrillo Agency | Life Insurance Career",
+  description: "Explore an independent life insurance opportunity with the Carrillo Agency and Symmetry Financial Group. The home office is in San Antonio, Texas. Apply to talk with Pio Carrillo. Earnings are not guaranteed.",
   path: "/join",
 });
 

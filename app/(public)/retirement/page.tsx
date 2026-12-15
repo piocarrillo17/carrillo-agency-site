@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Retirement and Annuities | The Carrillo Agency",
-  description: "Explore fixed and fixed indexed annuities, retirement income choices, withdrawal rules, and questions to discuss with Pio Carrillo in San Antonio, Texas.",
+  description: "Explore fixed and fixed indexed annuities, retirement income choices, withdrawal rules, and questions to discuss with Pio Carrillo. Illustrated values are illustrative, not a guarantee.",
   path: "/retirement",
 });
 

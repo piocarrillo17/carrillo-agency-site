@@ -30,9 +30,8 @@ export default function QuoteForm({ locale = "en" }: { locale?: "en" | "es" }) {
         email: "Correo electrónico",
         phone: "Teléfono",
         coverage: "Cobertura deseada",
-        coveragePlaceholder: "Seleccione un tipo de cobertura…",
         state: "Estado de residencia",
-        statePlaceholder: "Por ejemplo, Texas",
+        statePlaceholder: "Su estado",
         amount: "Monto estimado de cobertura",
         amountPlaceholder: "Aún no lo sé",
         message: "¿Hay algo más que debamos saber?",
@@ -55,9 +54,8 @@ export default function QuoteForm({ locale = "en" }: { locale?: "en" | "es" }) {
         email: "Email Address",
         phone: "Phone Number",
         coverage: "Desired Coverage",
-        coveragePlaceholder: "Select a coverage type…",
         state: "State of Residence",
-        statePlaceholder: "e.g. Texas",
+        statePlaceholder: "Your state",
         amount: "Estimated Coverage Amount Needed",
         amountPlaceholder: "Not sure yet",
         message: "Anything else we should know?",
@@ -71,8 +69,8 @@ export default function QuoteForm({ locale = "en" }: { locale?: "en" | "es" }) {
       }
 
   const options = es
-    ? ["Protección hipotecaria", "Seguro de vida a término", "Seguro de vida entera", "Gastos finales", "Protección de ingresos por incapacidad", "Enfermedad crítica / beneficios en vida", "Vida universal indexada (IUL)", "Vida libre de deudas", "Anualidad / ingresos de jubilación", "No estoy seguro — necesito orientación"]
-    : ["Mortgage Protection", "Term Life Insurance", "Whole Life Insurance", "Final Expense", "Disability Income Protection", "Critical Illness / Living Benefits", "Indexed Universal Life (IUL)", "Debt-Free Life", "Annuity / Retirement Income", "Not sure — I need guidance"]
+    ? ["Seguro de vida", "Protección hipotecaria", "Gastos finales", "Vida universal indexada (IUL)", "Anualidades / ingresos para el retiro", "Seguro de vida a término", "Vida entera / beneficios en vida", "No estoy seguro — necesito orientación"]
+    : ["Life insurance", "Mortgage protection", "Final expense", "Indexed universal life (IUL)", "Annuities / retirement income", "Term life", "Whole life / living benefits", "Not sure — I need guidance"]
 
   const amounts = es
     ? ["Menos de $50,000", "$50,000 – $100,000", "$100,000 – $250,000", "$250,000 – $500,000", "$500,000 – $1,000,000", "$1,000,000 o más"]
@@ -123,8 +121,7 @@ export default function QuoteForm({ locale = "en" }: { locale?: "en" | "es" }) {
           </div>
           <div>
             <label htmlFor={es ? "es-coverage" : "Desired Coverage"} className="block font-bold mb-1.5 text-white" style={{ fontSize: "0.8rem" }}>{copy.coverage} *</label>
-            <select id={es ? "es-coverage" : "Desired Coverage"} name="Desired Coverage" required className="w-full rounded-lg px-4 py-3 focus:outline-none" style={fieldStyle}>
-              <option value="">{copy.coveragePlaceholder}</option>
+            <select id={es ? "es-coverage" : "Desired Coverage"} name="Desired Coverage" required defaultValue={options[0]} className="w-full rounded-lg px-4 py-3 focus:outline-none" style={fieldStyle}>
               {options.map((option) => <option key={option}>{option}</option>)}
             </select>
           </div>

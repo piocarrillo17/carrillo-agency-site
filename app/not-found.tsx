@@ -20,7 +20,7 @@ export default function NotFound() {
       <main id="main-content" className="agency-section agency-wrap" style={{ minHeight: "60vh" }}>
         <p className="agency-eyebrow">THE CARRILLO AGENCY</p>
         <h1>We can’t find that page.</h1>
-        <p className="agency-lead">The link may be out of date. You can call Pio or request a conversation about coverage in San Antonio, Texas.</p>
+        <p className="agency-lead">The link may be out of date. You can call Pio or request a conversation about life insurance.</p>
         <div className="agency-actions">
           <Link className="agency-button" href="/quote">Get a quote</Link>
           <a className="agency-text-link" href="tel:2108705200">Call (210) 870-5200</a>

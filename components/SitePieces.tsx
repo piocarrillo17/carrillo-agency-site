@@ -4,12 +4,21 @@ import type { CSSProperties } from "react"
 import { siteConfig, type SiteQuote } from "@/lib/siteConfig"
 
 export function LicenseLine({ locale = "en" }: { locale?: "en" | "es" }) {
-  const label = locale === "es"
-    ? `Licencia en Texas, NPN ${siteConfig.npn}`
-    : `Licensed in Texas, NPN ${siteConfig.npn}`
+  const states = siteConfig.licensedStates.map((state) => state.trim()).filter(Boolean)
+  const stateList = states.length
+    ? new Intl.ListFormat(locale === "es" ? "es" : "en", { style: "long", type: "conjunction" }).format(states)
+    : ""
+  const neutral = locale === "es"
+    ? "Agente con licencia; la disponibilidad de la cobertura varía según el estado."
+    : "Licensed agent; coverage availability varies by state."
+  const statesLabel = stateList
+    ? (locale === "es" ? `Licencia en ${stateList}.` : `Licensed in ${stateList}.`)
+    : ""
   return (
     <p className="agency-license">
-      <Link href="/licenses">{label}</Link>
+      <Link href="/licenses">NPN {siteConfig.npn}</Link>
+      {statesLabel ? <span>{statesLabel}</span> : null}
+      <span>{neutral}</span>
     </p>
   )
 }
@@ -82,10 +91,6 @@ export function LocalBusinessJsonLd() {
     telephone: "+1-210-870-5200",
     email: siteConfig.email,
     image: `${siteConfig.url}/logo.png`,
-    areaServed: [
-      { "@type": "City", name: "San Antonio" },
-      { "@type": "State", name: "Texas" },
-    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "San Antonio",

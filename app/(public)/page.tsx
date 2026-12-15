@@ -2,36 +2,34 @@ import CarrierStrip from "@/components/CarrierStrip";
 import CoveragePhoto from "@/components/CoveragePhoto";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, House, ChartNoAxesCombined, Landmark, CircleCheck, HeartHandshake, Flower2, HeartPulse, BriefcaseMedical, Sunset, Wallet } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, House, ChartNoAxesCombined, Landmark, CircleCheck, HeartHandshake, Flower2, Sunset } from "lucide-react";
 import { BookingLink, BrokerBio, GoogleProfileLink, LicenseLine, ReviewList } from "@/components/SitePieces";
 import { hreflang, pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = pageMetadata({
-  title: "Mortgage Protection in San Antonio, Texas | The Carrillo Agency",
-  description: "Mortgage protection and life insurance guidance for homeowners in San Antonio, Texas. Talk with Pio Carrillo. Pricing and coverage are subject to approval by the carrier.",
+  title: "Life Insurance | The Carrillo Agency",
+  description: "Life insurance for protecting your family and building for the future. Term, whole life, mortgage protection, final expense, indexed universal life, and annuities. Pricing and coverage are subject to approval by the carrier.",
   path: "/",
   languages: hreflang.home,
 });
 
-const topics = [
-  { icon: HeartHandshake, title: "Look after your people", text: "Compare term life and permanent life insurance for the people who depend on you.", href: "/learn#life-insurance", tag: "Life insurance" },
-  { icon: Flower2, title: "Leave a little peace of mind", text: "Explore coverage that can help loved ones manage funeral expenses and final bills.", href: "/learn#final-expense", tag: "Final expense" },
-  { icon: House, title: "Protect your home", text: "Understand how life insurance can help your family keep up with the mortgage.", href: "/coverage/mortgage-protection", tag: "Mortgage protection" },
-  { icon: ChartNoAxesCombined, title: "Plan beyond today", text: "Explore indexed universal life, from coverage to cash value and policy costs.", href: "/learn#iul", tag: "Indexed universal life" },
-  { icon: Landmark, title: "Understand your options", text: "Learn how participating whole life and policy loans can fit into a longer-term plan.", href: "/learn#infinite-banking", tag: "Whole life & banking" },
-  { icon: Wallet, title: "Build a debt repayment plan", text: "Understand the role, costs, and limits of using participating whole life alongside debt repayment.", href: "/learn#whole-life-debt", tag: "Debt repayment" },
-  { icon: BriefcaseMedical, title: "Protect your paycheck", text: "Learn how disability income coverage can help when a covered illness or injury keeps you from working.", href: "/learn#disability", tag: "Disability protection" },
-  { icon: HeartPulse, title: "Make room for recovery", text: "Understand critical illness coverage and how it differs from life insurance living benefit riders.", href: "/learn#critical-illness", tag: "Critical illness" },
-  { icon: Sunset, title: "Look ahead with clarity", text: "Explore annuity basics, retirement income options, and the details to check before committing.", href: "/retirement", tag: "Retirement solutions" },
+const uses = [
+  { icon: House, title: "Mortgage protection", text: "Life insurance that can help your family keep up with a mortgage after a covered death. Beneficiaries generally decide how to use the proceeds.", href: "/coverage/mortgage-protection", topic: "mortgage-protection" },
+  { icon: Flower2, title: "Final expense", text: "A smaller life policy that can help loved ones manage funeral costs and other final bills. Ask when the full death benefit becomes payable.", href: "/coverage/final-expense", topic: "final-expense" },
+  { icon: ChartNoAxesCombined, title: "Indexed universal life (IUL)", text: "Permanent coverage with a cash-value component. Some interest credits follow an index formula. Illustrated growth is illustrative, not a guarantee. Living benefits may include access to a portion of the death benefit for a qualifying critical, chronic, or terminal illness, depending on the policy.", href: "/learn#iul", topic: "iul" },
+  { icon: Sunset, title: "Annuities / retirement income", text: "An insurance contract that may support retirement income. Guarantees depend on the issuing insurer and the contract. Illustrated values are illustrative, not a guarantee.", href: "/retirement", topic: "retirement" },
+  { icon: HeartHandshake, title: "Term life", text: "Coverage for a set number of years, often used to protect income and the people who depend on you. Term policies generally have no cash value.", href: "/coverage/life-insurance", topic: "life-insurance" },
+  { icon: Landmark, title: "Whole life / living benefits", text: "Permanent protection with contractual cash values when required premiums are paid. Dividends, when offered, are not guaranteed. Living benefits may include access to a portion of the death benefit for a qualifying critical, chronic, or terminal illness, depending on the policy.", href: "/learn#permanent-life", topic: "permanent-life" },
 ];
 
 export default function Home() {
   return <main className="agency-home" id="main-content">
     <section className="agency-hero"><div className="agency-wrap agency-split">
       <div>
-        <h1>Mortgage protection for homeowners in <em>San Antonio, Texas.</em></h1>
-        <p className="agency-lead">Your family. Your home. Your next chapter. Get clear guidance on coverage that can help the people you love keep up with the mortgage.</p>
+        <p className="agency-eyebrow">FAITH, FAMILY, AND THE FUTURE</p>
+        <h1>Life insurance for the people you love <em>and the future you’re building.</em></h1>
+        <p className="agency-lead">Life insurance is a flexible tool. It can help protect your family, and it can be part of how you prepare for what’s ahead. We’ll explain what a policy does, what it costs, and which options fit your plans.</p>
         <div className="agency-actions">
           <Link className="agency-button" href="/quote">Get a quote <ArrowUpRight size={18} /></Link>
           <a className="agency-text-link" href="tel:2108705200">Call (210) 870-5200</a>
@@ -59,7 +57,7 @@ export default function Home() {
         </figure>
       ))}
     </section>
-    <section className="agency-section agency-wrap"><div className="agency-section-heading"><div><p className="agency-eyebrow">START WITH WHAT MATTERS</p><h2>A little clarity for San Antonio, Texas.<br />A more confident next step.</h2></div><p>You don’t need to know every insurance term. Start with your goals, explore the possibilities, and ask the questions that matter.</p></div><div className="agency-cards">{topics.map(({icon: Icon,title,text,href,tag})=><Link className="agency-card" href={href} key={title}><CoveragePhoto topic={href.split("#")[1] || href.split("/").filter(Boolean).pop() || ""} /><Icon size={30} strokeWidth={1.4}/><p className="agency-eyebrow">{tag}</p><h3>{title}</h3><p>{text}</p><span className="agency-card-link">Learn the essentials <ArrowUpRight size={18}/></span></Link>)}</div></section>
+    <section className="agency-section agency-wrap" aria-labelledby="uses-heading"><div className="agency-section-heading"><div><p className="agency-eyebrow">ONE POLICY, MANY PURPOSES</p><h2 id="uses-heading">What life insurance can do for you.</h2></div><p>Start with the job you want the coverage to do. Mortgage protection is one of those jobs. Availability, benefits, and cost depend on the policy and the carrier’s approval.</p></div><div className="agency-cards">{uses.map(({icon: Icon,title,text,href,topic})=><Link className="agency-card" href={href} key={title}><CoveragePhoto topic={topic} /><Icon size={30} strokeWidth={1.4}/><h3>{title}</h3><p>{text}</p><span className="agency-card-link">Learn the essentials <ArrowUpRight size={18}/></span></Link>)}</div><p className="agency-small" style={{marginTop:"28px"}}>Illustrated growth or income is illustrative, not a guarantee. Pricing and coverage are subject to approval by the carrier.</p></section>
 
     <ReviewList items={siteConfig.reviews} title="What clients have shared" />
 

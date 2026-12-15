@@ -3,8 +3,8 @@ import { LicenseLine } from "@/components/SitePieces"
 import { hreflang, pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
-  title: "Protección hipotecaria en San Antonio, Texas | The Carrillo Agency",
-  description: "Seguro de vida de protección hipotecaria para familias en San Antonio, Texas. La cobertura está sujeta a la evaluación de riesgo, a la disponibilidad en su estado, a las exclusiones y a los términos del contrato.",
+  title: "Protección hipotecaria | The Carrillo Agency",
+  description: "La protección hipotecaria es un seguro de vida que puede ayudar a una familia con la hipoteca después de un fallecimiento cubierto. La cobertura está sujeta a la evaluación de riesgo, a la disponibilidad en su estado, a las exclusiones y a los términos del contrato.",
   path: "/es/coverage/mortgage-protection",
   locale: "es",
   languages: hreflang.mortgage,
@@ -14,7 +14,7 @@ export default function SpanishMortgageProtection() {
   return (
     <main id="main-content" className="agency-section agency-wrap" style={{ maxWidth: 1000, lineHeight: 1.8 }}>
       <Link href="/es" className="agency-text-link">Volver al inicio →</Link>
-      <h1>Protección hipotecaria en San Antonio, Texas<br />para las personas que usted quiere.</h1>
+      <h1>Protección hipotecaria<br />para las personas que usted quiere.</h1>
       <p className="agency-lead">Un seguro de vida puede ayudar a su familia a manejar los pagos de la hipoteca después de un fallecimiento cubierto.</p>
       <LicenseLine locale="es" />
       <h2>Cómo funciona el beneficio</h2>
