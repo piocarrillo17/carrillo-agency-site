@@ -1,8 +1,12 @@
 import CoveragePhoto from "@/components/CoveragePhoto";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-export const metadata: Metadata = { title: "Learning Center | The Carrillo Agency", description: "Explore life insurance, final expense, mortgage protection, IUL, infinite banking, disability, critical illness, and retirement solutions. Benefits, costs, and questions to ask." };
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Learning Center | The Carrillo Agency",
+  description: "Explore life insurance, final expense, mortgage protection, IUL, whole life, disability, critical illness, and retirement. Guides for families in San Antonio, Texas, with benefits, costs, and questions to ask.",
+  path: "/learn",
+});
 const guides = [
  { id: "mortgage-protection", number: "01", title: "Mortgage protection", intro: "Give your family options for keeping their home.", body: "Mortgage protection commonly refers to life insurance purchased to help cover a mortgage if the insured person dies. With an individually owned policy, the named beneficiary generally receives the proceeds and decides how to use them, unless the policy has been assigned to a lender.", points: ["Match the benefit and coverage period to your mortgage, income, and family’s needs.", "Compare a full payoff, partial payoff, or a benefit that covers a period of payments.", "Some policies offer living benefit riders for qualifying illnesses. Eligibility, benefit reductions, charges, and definitions vary; unemployment alone does not trigger these benefits."], note: "Mortgage protection life insurance is different from private mortgage insurance (PMI), which protects the lender. It does not automatically make your mortgage payments if you lose your job.", question: "What amount and coverage period would give my family room to breathe?" },
  { id: "iul", number: "02", title: "Indexed universal life (IUL)", intro: "Permanent coverage with cash value potential—and moving parts to understand.", body: "IUL combines a death benefit with cash value. Some interest credits are linked to an external index through a policy formula; your money is not directly invested in that index. Caps, participation rates, and other policy terms limit credited interest.", points: ["A crediting floor does not prevent cash value from declining after policy charges and loan interest.", "Flexible premiums still need to support ongoing insurance costs. Underfunding can cause a policy to lapse.", "Ask for guaranteed and non-guaranteed illustrations, including lower-crediting scenarios and the effect of loans."], note: "Illustrated growth is not a promised return. Review funding, charges, crediting terms, and policy performance regularly.", question: "What happens if interest credits are lower or insurance costs rise?" },

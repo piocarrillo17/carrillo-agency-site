@@ -1,6 +1,16 @@
 import PrivacyVideo from "@/components/PrivacyVideo";
-import ContactNotice from "@/components/ContactNotice";
+import JoinForm from "@/components/JoinForm";
+import { BookingLink } from "@/components/SitePieces";
+import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/siteConfig";
 import "./join.css";
+
+export const metadata = pageMetadata({
+  title: "Work With the Carrillo Agency | San Antonio, Texas",
+  description: "Explore an independent insurance opportunity with the Carrillo Agency and Symmetry Financial Group in San Antonio, Texas. Apply to talk with Pio Carrillo. Earnings are not guaranteed.",
+  path: "/join",
+});
+
 export default function Join() {
 const leadTypes = [
 { icon: "🏠", name: "Mortgage Protection" },
@@ -95,13 +105,14 @@ Build an independent insurance business with guidance, training, carrier options
 <a href="#apply"
 className="px-10 py-4 rounded-lg text-black text-center transition-all hover:opacity-90"
 style={{ background: yellow, fontWeight: 900, letterSpacing: "0.06em", fontSize: "0.9rem" }}>
-GET STARTED
+Apply
 </a>
 <a href="tel:2108705200"
 className="px-10 py-4 rounded-lg text-white text-center border-2 hover:bg-white hover:text-black transition-all"
 style={{ borderColor: skyBlue, fontWeight: 700, fontSize: "0.9rem" }}>
 Talk to Pio
 </a>
+<BookingLink label="Book a call with Pio" className="px-10 py-4 rounded-lg text-white text-center border-2" style={{ borderColor: skyBlue, fontWeight: 700, fontSize: "0.9rem" }} />
 </div>
 </div>
 </div>
@@ -424,87 +435,20 @@ Fill out the form and Pio will follow up using your preferred contact method.
 </p>
 </div>
 
-<form
-action="https://api.web3forms.com/submit"
-method="POST"
-className="flex flex-col gap-5 rounded-2xl p-8"
-style={{ background: "#fffaf3", border: "1.5px solid #e2e8f0", boxShadow: "0 4px 32px rgba(72,87,71,0.08)" }}
->
-<input type="hidden" name="access_key" value="989cce7b-565a-4ac2-b007-505e8848316c" />
-<input type="hidden" name="subject" value="New Agent Application — Carrillo Agency" />
-<input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-{[
-{ label: "First Name", name: "First Name", placeholder: "John" },
-{ label: "Last Name", name: "Last Name", placeholder: "Doe" },
-].map(({ label, name, placeholder }) => (
-<div key={name}>
-<label htmlFor={name} className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>{label} (required)</label>
-<input id={name} type="text" name={name} required placeholder={placeholder}
-className="w-full rounded-lg px-4 py-3 focus:outline-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }} />
-</div>
+{siteConfig.teamTestimonials.length > 0 && (
+<div className="max-w-3xl mx-auto mb-16">
+<h2 className="font-black leading-tight mb-6" style={{ color: midnight, fontSize: "clamp(1.8rem, 3.5vw, 2.4rem)", fontWeight: 900 }}>From our team</h2>
+<div className="flex flex-col gap-6">
+{siteConfig.teamTestimonials.map((item) => (
+<blockquote key={`${item.name}-${item.quote.slice(0, 24)}`} className="p-6 rounded-2xl" style={{ background: "#fff", border: "1px solid #e2e8f0" }}>
+<p style={{ color: "#71645b", lineHeight: 1.7 }}>&ldquo;{item.quote}&rdquo;</p>
+<footer className="mt-3 font-bold" style={{ color: midnight }}>{item.name}{item.detail ? ` · ${item.detail}` : ""}</footer>
+</blockquote>
 ))}
 </div>
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-<div>
-<label htmlFor="join-Phone" className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>Phone Number (required)</label>
-<input type="tel" id="join-Phone" name="Phone" required placeholder="(210) 000-0000"
-className="w-full rounded-lg px-4 py-3 focus:outline-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }} />
 </div>
-<div>
-<label htmlFor="join-Email" className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>Email Address (required)</label>
-<input type="email" id="join-Email" name="email" required placeholder="john@email.com"
-className="w-full rounded-lg px-4 py-3 focus:outline-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }} />
-</div>
-</div>
-<div>
-<label htmlFor="join-State" className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>State</label>
-<input type="text" id="join-State" name="State" placeholder="Texas"
-className="w-full rounded-lg px-4 py-3 focus:outline-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }} />
-</div>
-<div>
-<label htmlFor="join-License" className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>License Status</label>
-<select id="join-License" name="License"
-className="w-full rounded-lg px-4 py-3 focus:outline-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }}>
-<option>No license yet — I need guidance</option>
-<option>Life license — active</option>
-<option>Life & Health license — active</option>
-<option>In progress</option>
-</select>
-</div>
-<div>
-<label htmlFor="join-Experience" className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>Sales or Insurance Experience</label>
-<select id="join-Experience" name="Experience"
-className="w-full rounded-lg px-4 py-3 focus:outline-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }}>
-<option>No experience — brand new</option>
-<option>Some sales experience</option>
-<option>Insurance experience</option>
-<option>Experienced agent looking for a better opportunity</option>
-</select>
-</div>
-<div>
-<label htmlFor="join-Goals" className="block font-bold mb-1.5" style={{ color: midnight, fontSize: "0.8rem", fontWeight: 700 }}>Tell us about your goals</label>
-<textarea id="join-Goals" name="Goals" rows={4}
-placeholder="What are you looking to build? Why are you interested in joining The Carrillo Agency?"
-className="w-full rounded-lg px-4 py-3 focus:outline-none resize-none"
-style={{ background: "#fffaf3", border: "1.5px solid #d1d5db", color: midnight, fontSize: "0.9rem", fontFamily: "inherit" }} />
-</div>
-<ContactNotice recruiting />
-<button type="submit"
-className="w-full py-4 rounded-xl text-black mt-2 transition-all hover:opacity-90"
-style={{ background: yellow, fontWeight: 900, fontSize: "0.9rem", letterSpacing: "0.08em" }}>
-SUBMIT MY APPLICATION
-</button>
-<p className="text-center" style={{ color: "#71645b", fontSize: "0.75rem", fontWeight: 300 }}>
-Pio will follow up using your preferred contact method.
-</p>
-</form>
+)}
+<JoinForm />
 </div>
 </section>
 </main>

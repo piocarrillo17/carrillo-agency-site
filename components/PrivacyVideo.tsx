@@ -6,7 +6,7 @@ export default function PrivacyVideo({ videoId, title }: { videoId: string; titl
   const [loaded, setLoaded] = useState(false);
   if (loaded) {
     return <iframe src={"https://fast.wistia.net/embed/iframe/" + videoId + "?videoFoam=true"}
-      title={title} allowFullScreen className="w-full h-full" style={{border:0,display:"block"}} />;
+      title={title} allowFullScreen loading="lazy" className="w-full h-full" style={{border:0,display:"block"}} />;
   }
   return <div className="privacy-video">
     <p>{title}</p>

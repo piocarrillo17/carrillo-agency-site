@@ -1,15 +1,11 @@
-'use client'
-import ThemeProvider from '@/components/ThemeProvider'
-import ToastProvider from '@/components/Toast'
+import type { Metadata } from "next"
+import AgentProviders from "@/components/AgentProviders"
+
+export const metadata: Metadata = {
+  title: { absolute: "Agent tools | The Carrillo Agency" },
+  robots: { index: false, follow: false },
+}
 
 export default function AgentLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{ fontFamily: "var(--font-inter), Inter, system-ui, sans-serif" }}>
-      <ThemeProvider>
-        <ToastProvider>
-          {children}
-        </ToastProvider>
-      </ThemeProvider>
-    </div>
-  )
+  return <AgentProviders>{children}</AgentProviders>
 }

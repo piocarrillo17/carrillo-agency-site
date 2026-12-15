@@ -1,12 +1,13 @@
 import RetirementGraph from "@/components/RetirementGraph";
-import type { Metadata } from "next";
 import Link from "next/link";
 import CoveragePhoto from "@/components/CoveragePhoto";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Retirement & Annuities | The Carrillo Agency",
-  description: "Explore fixed and fixed indexed annuities, retirement income choices, withdrawal rules, and questions to discuss with Pio Carrillo.",
-};
+export const metadata = pageMetadata({
+  title: "Retirement and Annuities | The Carrillo Agency",
+  description: "Explore fixed and fixed indexed annuities, retirement income choices, withdrawal rules, and questions to discuss with Pio Carrillo in San Antonio, Texas.",
+  path: "/retirement",
+});
 
 const topics = [
   { title: "Income you can plan around", text: "Start with essential monthly expenses, Social Security, pensions, and savings. An annuity may help fill an income gap through payments defined by your contract." },

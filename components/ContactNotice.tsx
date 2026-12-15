@@ -1,5 +1,21 @@
 import Link from "next/link";
-export default function ContactNotice({ recruiting = false }: { recruiting?: boolean }) {
+
+export default function ContactNotice({ recruiting = false, locale = "en" }: { recruiting?: boolean; locale?: "en" | "es" }) {
+  if (locale === "es") {
+    return <fieldset className="space-y-4 text-sm" style={{lineHeight:1.7}}>
+      <legend className="font-bold">¿Cómo podemos responderle?</legend>
+      <label className="block" htmlFor="es-quote-contact-method">Método de contacto preferido</label>
+      <select id="es-quote-contact-method" name="Preferred contact method" defaultValue="Correo electrónico" className="w-full rounded-lg p-3" style={{background:"#fffaf3",color:"#343f34",border:"1px solid #b5a593"}}>
+        <option>Correo electrónico</option><option>Llamada telefónica</option>
+      </select>
+      <p>Al enviar este formulario, usted pide a Pio Carrillo, de The Carrillo Agency, que le responda acerca de {recruiting ? "su interés en la oportunidad de agente independiente" : "su consulta de seguros"} por el método de contacto que seleccionó.</p>
+      <label className="flex items-start gap-3"><input type="checkbox" name="Optional text permission" value="Acepto recibir mensajes de texto de persona a persona de Pio Carrillo, de The Carrillo Agency, acerca de esta solicitud. El consentimiento es opcional y no es una condición de compra. Puedo responder STOP o comunicarme con la agencia para cancelar." className="mt-1" /><span>Opcional — También acepto recibir mensajes de texto de persona a persona de Pio Carrillo, de The Carrillo Agency, acerca de esta solicitud. El consentimiento no es una condición de compra. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP o comuníquese con nosotros para cancelar, o HELP para recibir ayuda.</span></label>
+      <input type="hidden" name="Contact notice version" value="2026-11-24" />
+      <input type="hidden" name="Consent language" value="es" />
+      <p>Lea nuestro <Link href="/privacy" className="underline">Aviso de privacidad</Link> y las <Link href="/legal" className="underline">Divulgaciones y condiciones del sitio</Link> (en inglés). Omita expedientes médicos, números de Seguro Social, números de cuenta e información de pago. Web3Forms procesa los envíos del formulario y los entrega por correo electrónico.</p>
+    </fieldset>;
+  }
+
   return <fieldset className="space-y-4 text-sm" style={{lineHeight:1.7}}>
     <legend className="font-bold">How may we respond?</legend>
     <label className="block" htmlFor={recruiting ? "join-contact-method" : "quote-contact-method"}>Preferred contact method</label>

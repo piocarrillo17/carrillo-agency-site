@@ -1,5 +1,10 @@
 import Link from "next/link";
-export const metadata = {title:"Disclosures & Website Terms | The Carrillo Agency"};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Disclosures and Website Terms | The Carrillo Agency",
+  description: "Insurance disclosures, availability, and website terms for The Carrillo Agency in San Antonio, Texas. Coverage is subject to carrier approval.",
+  path: "/legal",
+});
 export default function Legal(){return <main id="main-content" className="agency-section agency-wrap" style={{maxWidth:900,lineHeight:1.85}}>
 <h1>Disclosures &amp; Website Terms</h1><p>Updated November 24, 2026</p>
 <h2>Insurance services and availability</h2><p>The Carrillo Agency website presents insurance information and contact options for Pio Carrillo, insurance broker. Insurance is issued by the insurer named in your contract. Services and products depend on the agent’s current licensing, carrier appointments, your state, and eligibility. A national producer number identifies a producer and does not establish authority in every state. Verify current licensing through your state insurance department.</p>

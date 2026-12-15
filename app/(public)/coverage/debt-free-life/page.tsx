@@ -1,8 +1,13 @@
 import Link from "next/link";
-export const metadata = { title: "Whole Life & Debt Repayment | The Carrillo Agency" };
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Whole Life and Debt Repayment in San Antonio, Texas | The Carrillo Agency",
+  description: "Explore participating whole life alongside a debt repayment plan with Pio Carrillo in San Antonio, Texas. No payoff amount is guaranteed.",
+  path: "/coverage/debt-free-life",
+});
 export default function DebtRepayment() {
   return <main id="main-content" className="agency-learn agency-section agency-wrap" style={{lineHeight:1.8}}>
-    <h1>Whole life and<br/>your debt repayment plan.</h1>
+    <h1>Whole life and debt repayment<br/>in San Antonio, Texas.</h1>
     <p className="agency-lead">Explore costs, cash flow, and loan obligations before deciding whether a participating whole life strategy fits your needs.</p>
     <h2>Begin with your household budget</h2>
     <p>Compare the interest rates and balances on your debts, available savings, and the premiums required to maintain a policy. Consider direct repayment approaches such as a debt avalanche or snowball alongside any insurance strategy.</p>

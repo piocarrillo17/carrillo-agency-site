@@ -1,5 +1,10 @@
 import Link from "next/link";
-export const metadata = { title: "Verify Licensing | The Carrillo Agency" };
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Verify Licensing | The Carrillo Agency",
+  description: "How to confirm Pio Carrillo’s Texas insurance license. National producer number 20849355 identifies the producer and does not establish a license in every state.",
+  path: "/licenses",
+});
 export default function Licenses() {
   return <main id="main-content" className="agency-learn agency-section agency-wrap" style={{lineHeight:1.8}}>
     <h1>Verify your<br/>insurance professional.</h1>
