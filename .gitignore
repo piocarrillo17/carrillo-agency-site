@@ -40,3 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 SFG Agent Icon Library*
+
+# Accidental absolute-path copies and local launch config
+/:Users:*
+.claude/launch.json

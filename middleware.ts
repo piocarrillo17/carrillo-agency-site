@@ -1,21 +1,22 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
-
-const AGENT_ROUTES = [
-  '/dashboard', '/leads', '/pipeline', '/entry', '/leaderboard',
-  '/analytics', '/goals', '/dials', '/deposits', '/issued', '/policies',
-  '/closing', '/script', '/coaching', '/hustle', '/debt', '/calendar',
-  '/action-items', '/admin', '/agents', '/settings',
-]
+import { AGENT_ROUTES, isPrivatePath } from '@/lib/privateRoutes'
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set('x-locale', pathname === '/es' || pathname.startsWith('/es/') ? 'es' : 'en')
 
   const isAgentRoute = AGENT_ROUTES.some(r => pathname === r || pathname.startsWith(r + '/'))
-  if (!isAgentRoute) return NextResponse.next()
+  if (!isAgentRoute) {
+    const response = NextResponse.next({ request: { headers: requestHeaders } })
+    if (isPrivatePath(pathname)) response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    return response
+  }
 
-  const response = NextResponse.next()
+  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow')
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

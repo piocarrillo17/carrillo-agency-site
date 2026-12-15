@@ -1,5 +1,10 @@
 import Link from "next/link";
-export const metadata = { title: "Whole Life & Debt Repayment | The Carrillo Agency" };
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Whole Life and Debt Repayment | The Carrillo Agency",
+  description: "Explore participating whole life alongside a debt repayment plan. No payoff amount is guaranteed. Illustrated values are illustrative, not a guarantee.",
+  path: "/coverage/debt-free-life",
+});
 export default function DebtRepayment() {
   return <main id="main-content" className="agency-learn agency-section agency-wrap" style={{lineHeight:1.8}}>
     <h1>Whole life and<br/>your debt repayment plan.</h1>

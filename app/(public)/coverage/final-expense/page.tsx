@@ -1,5 +1,10 @@
 import Link from "next/link";
-export const metadata = { title: "Final Expense Life Insurance | The Carrillo Agency" };
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Final Expense Life Insurance | The Carrillo Agency",
+  description: "Final expense life insurance that can help beneficiaries with funeral costs and other final bills. Benefits depend on policy provisions, eligibility, underwriting, and state availability.",
+  path: "/coverage/final-expense",
+});
 export default function FinalExpense() {
   return <main id="main-content" className="agency-learn agency-section agency-wrap" style={{lineHeight:1.8}}>
     <h1>A little support<br/>for the people you leave behind.</h1>

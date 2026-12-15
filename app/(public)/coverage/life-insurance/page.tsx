@@ -1,5 +1,10 @@
 import Link from "next/link";
-export const metadata={title:"Life Insurance | The Carrillo Agency"};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Term and Permanent Life Insurance | The Carrillo Agency",
+  description: "Compare term and permanent life insurance with Pio Carrillo. Coverage is subject to underwriting, state availability, exclusions, and contract terms.",
+  path: "/coverage/life-insurance",
+});
 export default function LifeInsurance(){return <main id="main-content" className="agency-section agency-wrap" style={{maxWidth:1000,lineHeight:1.8}}>
 <h1>Life insurance<br/>built around your family.</h1><p className="agency-lead">Compare protection for income needs, household expenses, and the people who depend on you.</p>
 <h2>Term and permanent coverage</h2><p>Term life covers a specified period. Permanent coverage includes whole life and universal life, with different premiums, cash values, and funding requirements. The fit depends on your needs and ability to maintain coverage.</p>

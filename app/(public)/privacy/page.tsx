@@ -1,5 +1,10 @@
 import Link from "next/link";
-export const metadata = {title:"Privacy Notice | The Carrillo Agency"};
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({
+  title: "Privacy Notice | The Carrillo Agency",
+  description: "How The Carrillo Agency website collects and uses inquiry information, and how to contact Pio Carrillo.",
+  path: "/privacy",
+});
 export default function Privacy(){return <main id="main-content" className="agency-section agency-wrap" style={{maxWidth:900,lineHeight:1.85}}>
 <h1>Website Privacy Notice</h1><p>Effective November 24, 2026</p>
 <h2>Who to contact</h2><p>This notice covers the public Carrillo Agency website and its inquiry forms. Contact Pio Carrillo at <a href="mailto:piocarrillosfg@gmail.com">piocarrillosfg@gmail.com</a> or <a href="tel:2108705200">(210) 870-5200</a> with privacy questions or requests.</p>
